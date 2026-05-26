@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Property {
+  id          String   @id @default(cuid())
+  city        String
+  street      String
+  state       String
+  zipCode     String
+  lat         Float
+  long        Float
+  weatherData String
+  createdAt   DateTime @default(now())
+
+  @@index([city])
+  @@index([state])
+  @@index([zipCode])
+  @@index([createdAt])
+}
